@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>jesus loves you</title>
+<style>
+  body {
+    font-family: 'Comic Sans MS', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: black;
+    color: white;
+    margin: 0;
+  }
+
+  button {
+    padding: 20px;
+    font-size: 18px;
+    cursor: pointer;
+    background: rgb(220, 202, 255);
+    color: black;
+    border: 0px dashed lime;
+    animation: blink 0.5s infinite alternate;
+  }
+
+  @keyframes blink {
+    0% { opacity: 1; }
+    100% { opacity: 0.3; }
+  }
+</style>
+</head>
+<body>
+  <button id="spawnBtn">click to win dinner with jesus 100% authentic</button>
+
+<script>
+const spawnBtn = document.getElementById('spawnBtn');
+
+// Replace these with your actual Imgur image links
+const images = [
+  "https://imgur.com/FGxuY97",
+  "https://imgur.com/6k0fIoE",
+  "https://imgur.com/v3peoTH",
+  "https://imgur.com/EU8qihW",
+  "https://imgur.com/4ZWFzue",
+  "https://imgur.com/83oWuhK"
+];
+
+spawnBtn.addEventListener('click', () => {
+  for (let i = 0; i < 20; i++) {
+    spawnPopup();
+  }
+});
+
+function spawnPopup() {
+  const width = 250 + Math.random() * 250;
+  const height = 150 + Math.random() * 200;
+  const top = Math.random() * (window.screen.height - height);
+  const left = Math.random() * (window.screen.width - width);
+
+  const popupHTML = `
+    <html>
+      <head>
+        <title>happy birthday!</title>
+        <style>
+          body {
+            margin:0;
+            background:black;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+            color:white;
+            font-family:'Comic Sans MS', sans-serif;
+          }
+          .content { text-align:center; }
+          img { max-width:100%; height:auto; }
+          h1 { color:red; animation: shake 0.5s infinite; }
+          @keyframes shake {
+            0%{transform:rotate(0deg);}
+            25%{transform:rotate(-2deg);}
+            50%{transform:rotate(2deg);}
+            75%{transform:rotate(-1deg);}
+            100%{transform:rotate(0deg);}
+          }
+        </style>
+      </head>
+      <body>
+        <div class="content">
+          <img src="${images[Math.floor(Math.random() * images.length)]}" />
+        </div>
+      </body>
+    </html>
+  `;
+
+  const popup = window.open('', '_blank', `width=${width},height=${height},top=${top},left=${left},toolbar=no,menubar=no,resizable=yes,scrollbars=yes`);
+  popup.document.write(popupHTML);
+  popup.document.close();
+}
+</script>
+</body>
+</html>
